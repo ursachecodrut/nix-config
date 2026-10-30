@@ -14,7 +14,8 @@
     "${nixosModules}/desktop/plasma"
     "${nixosModules}/desktop/niri"
     "${nixosModules}/programs/brave"
-    "${nixosModules}/programs/steam"
+    "${nixosModules}/programs/gaming"
+    "${nixosModules}/services/docker"
     "${nixosModules}/programs/kdeconnect"
   ];
 
@@ -28,17 +29,6 @@
   # modules/nixos/common disables CUPS by default; printing is already
   # enabled on this machine.
   services.printing.enable = lib.mkForce true;
-
-  programs.gamescope = {
-    enable = true;
-    capSysNice = true;
-  };
-
-  programs.gamemode = {
-    enable = true;
-    settings.general.renice = 10;
-  };
-  users.users.${userConfig.name}.extraGroups = [ "gamemode" ];
 
   programs.corectrl.enable = true;
 
