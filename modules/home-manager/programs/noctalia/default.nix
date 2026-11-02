@@ -165,13 +165,18 @@ in
       idle.behavior = {
         lock = {
           enabled = true;
-          timeout = 600;
+          timeout = 600; # 10 minutes
           action = "lock";
         };
         screen-off = {
           enabled = true;
-          timeout = 660;
+          timeout = 660; # 11 minutes
           action = "screen_off";
+        };
+        suspend = {
+          enabled = true;
+          timeout = 1800; # 30 minutes
+          action = "suspend";
         };
       };
 
