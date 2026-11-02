@@ -1,5 +1,9 @@
+{ pkgs, ... }:
+
 {
-  xdg.configFile."niri/config.kdl".source = ./config.kdl;
+  xdg.configFile."niri/config.kdl".text =
+    builtins.replaceStrings [ "@gtkLaunch@" ] [ "${pkgs.gtk3}/bin/gtk-launch" ]
+      (builtins.readFile ./config.kdl);
 
   catppuccin.cursors.enable = true;
   home.pointerCursor = {

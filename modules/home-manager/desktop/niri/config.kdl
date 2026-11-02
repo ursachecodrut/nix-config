@@ -134,7 +134,7 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     Mod+T { spawn "kitty"; }
-    Mod+B { spawn "brave"; }
+    Mod+B { spawn-sh "@gtkLaunch@ $(xdg-mime query default x-scheme-handler/https)"; }
     Mod+Space { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+Escape { spawn "noctalia" "msg" "session" "lock"; }
     Mod+V { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }

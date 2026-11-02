@@ -12,6 +12,7 @@
     "${hmModules}/desktop/niri"
     "${hmModules}/programs/noctalia"
     "${hmModules}/programs/brave"
+    "${hmModules}/programs/firefox"
     "${hmModules}/programs/kitty"
     "${hmModules}/programs/claude-code"
     "${hmModules}/programs/signal"
@@ -27,6 +28,17 @@
   programs.home-manager.enable = true;
 
   signal.passwordStore = "kwallet6";
+
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "text/html" = "firefox.desktop";
+      "x-scheme-handler/http" = "firefox.desktop";
+      "x-scheme-handler/https" = "firefox.desktop";
+      "x-scheme-handler/mailto" = "thunderbird.desktop";
+      "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
+    };
+  };
 
   home.packages = with pkgs; [
     kdePackages.kate
