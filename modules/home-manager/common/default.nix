@@ -29,6 +29,8 @@
   nixpkgs = {
     config = {
       allowUnfree = true;
+      # lutris FHS env still pulls gtk2; nixpkgs marks it broken ahead of removal
+      problems.handlers."gtk+".broken = "warn";
     };
   };
 
