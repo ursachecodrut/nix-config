@@ -1,5 +1,6 @@
 {
   config,
+  hostname,
   pkgs,
   inputs,
   lib,
@@ -203,10 +204,11 @@ in
         widget_spacing = 6;
         shadow = false;
         capsule = true;
-        capsule_fill = "surface_variant";
+        capsule_fill = "surface_container";
         capsule_opacity = 0.6;
 
         start = [
+          "nix"
           "launcher"
           "workspaces"
           "active_window"
@@ -216,23 +218,63 @@ in
           "weather"
         ];
         end = [
-          "media"
-          "noctalia/timer:bar"
-          "recorder"
           "tray"
-          "screenshot"
-          "cpu"
-          "ram"
-          "notifications"
-          "network"
-          "bluetooth"
-          "volume"
+          "group:sysmon"
+          "group:connectivity"
+          "group:alerts"
           "control-center"
           "session"
+        ];
+
+        capsule_group = [
+          {
+            id = "sysmon";
+            members = [
+              "cpu"
+              "gpu"
+              "ram"
+            ];
+            fill = "surface_container";
+            opacity = 0.6;
+          }
+          {
+            id = "connectivity";
+            members = [
+              "bluetooth"
+              "network"
+            ];
+            fill = "surface_container";
+            opacity = 0.6;
+          }
+          {
+            id = "alerts";
+            members = [
+              "volume"
+              "notifications"
+            ];
+            fill = "surface_container";
+            opacity = 0.6;
+          }
         ];
       };
 
       widget = {
+        # Control Center System tab shows host, distro, CPU, GPU, RAM and disk.
+        nix = {
+          type = "custom_button";
+          custom_image = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg";
+          custom_image_colorize = true;
+          tooltip = hostname;
+          actions.left = "panel-toggle control-center system";
+        };
+
+        gpu = {
+          type = "sysmon";
+          stat = "gpu_usage";
+          visualization = "none";
+          label_min_width = 32.0;
+        };
+
         workspaces = {
           style = "regular";
           hide_when_empty = false;
