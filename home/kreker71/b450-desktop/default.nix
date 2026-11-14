@@ -46,6 +46,7 @@
     wl-clipboard
     xclip
     vlc
+    localsend
 
     # gaming
     heroic
