@@ -47,6 +47,8 @@
     xclip
     vlc
     localsend
+    ncdu 
+    kdePackages.filelight 
 
     # gaming
     heroic
