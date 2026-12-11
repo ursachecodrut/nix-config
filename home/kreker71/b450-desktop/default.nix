@@ -48,12 +48,16 @@
     vlc
     localsend
     ncdu 
-    kdePackages.filelight 
+    kdePackages.filelight
+    libreoffice-qt
+    gimp3
 
     # gaming
     heroic
     protonup-qt
     vulkan-tools # vulkaninfo --summary
+
+    pi-coding-agent
   ];
 
   home.stateVersion = "26.05";
