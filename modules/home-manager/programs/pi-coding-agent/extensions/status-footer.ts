@@ -1,54 +1,35 @@
 /**
- * Custom footer: cwd · git branch · model · thinking level · context bar (tokens / max)
+ * Footer: pi adapter for the shared status bar in agents/status-bar.mjs
  */
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
-
-const fmt = (n: number) =>
-	n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)}M` : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : `${n}`;
+import { truncateToWidth } from "@earendil-works/pi-tui";
+import { statusBar } from "../../agents/status-bar.mjs";
 
 export default function (pi: ExtensionAPI) {
 	pi.on("session_start", async (_event, ctx) => {
-		ctx.ui.setFooter((tui, theme, footerData) => {
-			const unsub = footerData.onBranchChange(() => tui.requestRender());
-			return {
-				dispose: unsub,
-				invalidate() {},
-				render(width: number): string[] {
-					let cwd = ctx.cwd;
-					const home = process.env.HOME;
-					if (home && cwd.startsWith(home)) cwd = "~" + cwd.slice(home.length);
-
-					const branch = footerData.getGitBranch();
-					const model = ctx.model?.id ?? "no-model";
-					const level = ctx.model?.reasoning ? pi.getThinkingLevel() : "off";
-
-					const usage = ctx.getContextUsage();
-					const max = usage?.contextWindow ?? ctx.model?.contextWindow ?? 0;
-					const tokens = usage?.tokens ?? null;
-					const pct = tokens != null && max > 0 ? Math.min(100, (tokens / max) * 100) : 0;
-					const barW = 12;
-					const filled = Math.round((pct / 100) * barW);
-					const color = pct >= 90 ? "error" : pct >= 70 ? "warning" : "success";
-					const bar =
-						theme.fg(color, "█".repeat(filled)) + theme.fg("dim", "░".repeat(barW - filled));
-					const ctxStr = `${bar} ${tokens != null ? fmt(tokens) : "?"}/${max ? fmt(max) : "?"}` +
-						(tokens != null ? ` (${pct.toFixed(0)}%)` : "");
-
-					const sep = theme.fg("dim", " │ ");
-					const left = [
-						theme.fg("accent", cwd),
-						branch ? theme.fg("muted", ` ${branch}`) : "",
-					].filter(Boolean).join(sep);
-					const right = [
-						theme.fg("text", model) + theme.fg("dim", ` (${level})`),
-						ctxStr,
-					].join(sep);
-
-					const pad = " ".repeat(Math.max(1, width - visibleWidth(left) - visibleWidth(right)));
-					return [truncateToWidth(left + pad + right, width)];
-				},
-			};
-		});
+		ctx.ui.setFooter((tui, theme, footerData) => ({
+			dispose: footerData.onBranchChange(() => tui.requestRender()),
+			invalidate() {},
+			render(width: number): string[] {
+				const usage = ctx.getContextUsage();
+				// replies, tool calls and compactions all carry their own usage
+				const cost = ctx.sessionManager
+					.getEntries()
+					.reduce((sum, entry: any) => sum + ((entry.message ?? entry).usage?.cost?.total ?? 0), 0);
+				const segments = statusBar(
+					{
+						cwd: ctx.cwd,
+						branch: footerData.getGitBranch(),
+						model: ctx.model?.id,
+						level: ctx.model?.reasoning ? pi.getThinkingLevel() : "off",
+						cost,
+						tokens: usage?.tokens,
+						max: usage?.contextWindow ?? ctx.model?.contextWindow,
+					},
+					width,
+				);
+				return [truncateToWidth(segments.map(([color, text]) => theme.fg(color, text)).join(""), width)];
+			},
+		}));
 	});
 }

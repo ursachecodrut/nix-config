@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   home.packages = [ pkgs.nodejs ];
 
@@ -14,7 +14,8 @@
       theme = "dark-ansi";
       statusLine = {
         type = "command";
-        command = "${pkgs.nodejs}/bin/npx -y ccstatusline@latest";
+        # runs from the checkout, not the nix store, so edits are live
+        command = "${pkgs.nodejs}/bin/node ${config.home.homeDirectory}/nix-config/modules/home-manager/programs/claude-code/statusline.mjs";
         padding = 0;
       };
       extraKnownMarketplaces = {
