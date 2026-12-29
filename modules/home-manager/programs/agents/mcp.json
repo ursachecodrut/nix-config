@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "proxmox": {
+      "command": "ssh",
+      "args": [
+        "-i", "/home/kreker71/.ssh/mcp_proxmox",
+        "-o", "BatchMode=yes",
+        "-o", "IdentitiesOnly=yes",
+        "agent@192.168.50.155"
+      ]
+    }
+  }
+}

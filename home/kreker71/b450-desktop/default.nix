@@ -14,7 +14,10 @@
     "${hmModules}/programs/brave"
     "${hmModules}/programs/firefox"
     "${hmModules}/programs/kitty"
+    "${hmModules}/programs/agents"
     "${hmModules}/programs/claude-code"
+    "${hmModules}/programs/opencode"
+    "${hmModules}/programs/pi-coding-agent"
     "${hmModules}/programs/signal"
     "${hmModules}/programs/mangohud"
     "${hmModules}/programs/lutris"
@@ -57,8 +60,6 @@
     heroic
     protonup-qt
     vulkan-tools # vulkaninfo --summary
-
-    pi-coding-agent
   ];
 
   home.stateVersion = "26.05";
