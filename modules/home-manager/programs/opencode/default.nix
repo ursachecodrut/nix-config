@@ -46,6 +46,9 @@ in
 
     enableMcpIntegration = true;
 
+    # ctrl+g opens the prompt in $EDITOR, like in pi and claude
+    cli.keybinds."prompt.editor" = "ctrl+g,<leader>e";
+
     settings.plugins = [
       "${inputs.ponytail}/.opencode/plugins"
       cavemanPlugin
@@ -69,6 +72,9 @@ in
       name: builtins.readFile "${cavemanPlugin}/commands/${name}.md"
     );
   };
+
+  # opencode replaces this link with its own copy when it saves settings, which would block the next switch
+  xdg.configFile."opencode/cli.json".force = true;
 
   # links into the checkout, not the nix store, so opencode can edit its own plugins live
   xdg.configFile."opencode/plugins".source =
