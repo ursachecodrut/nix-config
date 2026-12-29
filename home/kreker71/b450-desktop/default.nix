@@ -19,6 +19,7 @@
     "${hmModules}/programs/mangohud"
     "${hmModules}/programs/lutris"
     "${hmModules}/programs/obsidian"
+    "${hmModules}/programs/calibre"
     "${hmModules}/programs/obs-studio"
     "${hmModules}/programs/thunderbird"
     "${hmModules}/services/syncthing"
