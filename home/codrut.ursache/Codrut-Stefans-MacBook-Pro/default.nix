@@ -70,6 +70,7 @@ in
       enableBashIntegration = false;
       enableFishIntegration = false;
       enableNushellIntegration = false;
+      globalConfig.settings.activate_shims = false; # shims would hide the Nix tools
       globalConfig.tools = lib.genAttrs [
         "aqua:remoteoss/dexter"
         "biome"
