@@ -1,0 +1,14 @@
+id = "houston-worktree"
+name = "Houston worktree"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Wire new Houston worktrees to their own Pitchfork stack and a Claude Code pane"
+platforms = ["macos"]
+
+[[events]]
+on = "worktree.created"
+command = ["/bin/zsh", "hook.zsh", "created"]
+
+[[events]]
+on = "worktree.removed"
+command = ["/bin/zsh", "hook.zsh", "removed"]

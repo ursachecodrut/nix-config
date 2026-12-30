@@ -26,6 +26,23 @@
             "vimwiki"
           ];
         };
+        asciidoc = {
+          enabled = true;
+          clear_in_insert_mode = false;
+          download_remote_images = true;
+          only_render_image_at_cursor = false;
+          only_render_image_at_cursor_mode = "popup";
+          floating_windows = false;
+          filetypes = [
+            "asciidoc"
+            "adoc"
+          ];
+        };
+        neorg = {
+          enabled = true;
+          filetypes = [ "norg" ];
+        };
+        rst.enabled = true;
         typst.enabled = false;
         html.enabled = false;
         css.enabled = false;

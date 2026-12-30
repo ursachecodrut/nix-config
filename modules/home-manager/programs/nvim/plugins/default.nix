@@ -19,10 +19,12 @@
     ./csvview.nix
     ./image.nix
     ./neogit.nix
+    ./octo.nix
   ];
 
   programs.nixvim = {
     plugins = {
+      colorizer.enable = true;
       indent-blankline.enable = true;
       nvim-surround.enable = true;
       render-markdown.enable = true;
@@ -33,9 +35,9 @@
       };
     };
 
-    # herdr-aware navigation mappings (from the vim-herdr-navigation plugin)
     extraConfigLua = ''
       dofile("${import ../../herdr/vim-herdr-navigation.nix { inherit pkgs; }}/editor/nvim.lua")
-    '';
+    ''
+    + builtins.readFile ../autoroot.lua;
   };
 }

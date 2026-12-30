@@ -27,8 +27,10 @@
       virtualedit = "onemore";
       iskeyword = [
         "@"
-        "-"
+        "48-57"
         "_"
+        "192-255"
+        "-"
       ]; # default plus "-"
       backupcopy = "yes";
       exrc = true;

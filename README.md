@@ -25,7 +25,7 @@ home-manager switch --flake .#username@hostname
 ### Install on macOS
 
 ```bash
-darwin-rebuild switch --flake .#hostname
+sudo darwin-rebuild switch --flake .#hostname
 home-manager switch --flake .#username@hostname
 ```
 
@@ -89,7 +89,7 @@ sudo nixos-rebuild switch --flake .#hostname
 
 **macOS:**
 ```bash
-darwin-rebuild switch --flake .#hostname
+sudo darwin-rebuild switch --flake .#hostname
 ```
 
 **Home Manager:**

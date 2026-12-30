@@ -102,6 +102,7 @@ in
           };
         };
 
+        pkl.enable = true;
         ruff.enable = true;
         ty.enable = true;
         eslint.enable = true;
@@ -145,7 +146,12 @@ in
           filetypes = [
             "html"
             "css"
+            "scss"
+            "javascriptreact"
+            "typescriptreact"
+            "eruby"
             "heex"
+            "eelixir"
             "elixir"
           ];
         };

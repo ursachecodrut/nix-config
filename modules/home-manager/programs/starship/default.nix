@@ -10,8 +10,8 @@
 
       format = lib.concatStrings [
         "$conda"
-        "direnv"
-        "nix_shell"
+        "$direnv"
+        "$nix_shell"
         "$directory"
         "$git_branch"
         # "$line_break"

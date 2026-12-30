@@ -54,11 +54,15 @@
               # Set to false to disable
               enabled = true;
             };
+            "164" = {
+              enabled = false;
+            };
           };
         };
       };
       NSGlobalDomain = {
-        "com.apple.sound.beep.volume" = 0.000;
+        "com.apple.sound.beep.volume" = 0.8464817;
+        AppleEnableSwipeNavigateWithScrolls = false;
         AppleInterfaceStyle = "Dark";
         ApplePressAndHoldEnabled = false;
         AppleShowAllExtensions = true;
@@ -82,26 +86,39 @@
         FXPreferredViewStyle = "Nlsv"; # List view
         QuitMenuItem = true; # Enable quitting Finder
         ShowPathbar = true; # Show path bar
-        ShowStatusBar = true;
+        ShowStatusBar = false;
+        NewWindowTarget = "Recents";
+        ShowExternalHardDrivesOnDesktop = true;
+        ShowRemovableMediaOnDesktop = true;
+        ShowHardDrivesOnDesktop = false;
         _FXShowPosixPathInTitle = true;
         _FXSortFoldersFirst = true;
       };
       dock = {
+        autohide = true;
+        wvous-br-corner = 14; # Quick Note
         expose-animation-duration = 0.15;
         show-recents = false;
         showhidden = true;
         persistent-apps = [
-          "/Users/${userConfig.name}/Applications/Home Manager Apps/kitty.app"
+          "/Applications/kitty.app"
           "/Applications/Firefox.app"
+          "/Applications/Obsidian.app"
+          "/Applications/Linear.app"
+          "/Applications/Amp.app"
           "/Applications/Slack.app"
           "/Applications/Microsoft Outlook.app"
           "/Applications/Discord.app"
-          "/Applications/zoom.us.app"
           "/Applications/Visual Studio Code.app"
-          "/Applications/DataGrip.app/"
-          "/Applications/Bruno.app/"
+          "/Applications/DataGrip.app"
+          "/Applications/Bruno.app"
+          "/Applications/Microsoft Teams.app"
+          "/Applications/Claude.app"
+          "/System/Applications/Preview.app"
+          "/Applications/zoom.us.app"
           "/Applications/Bitwarden.app"
           "/System/Applications/System Settings.app"
+          "/Applications/Tailscale.app"
         ];
         tilesize = 50;
       };
@@ -115,10 +132,17 @@
   };
 
   # Zsh configuration
-  programs.zsh.enable = true;
+  # Home Manager sets up completion and the prompt; doing it here too would slow down every shell
+  programs.zsh = {
+    enable = true;
+    enableGlobalCompInit = false;
+    enableBashCompletion = false;
+    promptInit = "";
+  };
 
   # Fonts configuration
   fonts.packages = with pkgs; [
+    jetbrains-mono
     nerd-fonts.meslo-lg
   ];
 }

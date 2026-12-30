@@ -151,7 +151,15 @@
         action = "<cmd>cprev<CR>";
         options.silent = true;
       }
-      # HEEx/Phoenix keymaps - wrap selection
+      {
+        mode = "x";
+        key = "<leader>i";
+        action = "c{gettext(\"<C-r><C-r>=escape(@\", '\"\\')<CR>\")}<Esc>";
+        options = {
+          silent = true;
+          desc = "Wrap in gettext";
+        };
+      }
       {
         mode = "v";
         key = "<leader>ee";

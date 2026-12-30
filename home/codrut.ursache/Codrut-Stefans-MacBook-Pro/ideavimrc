@@ -1,0 +1,41 @@
+set number
+set title
+set background=dark
+set signcolumn=yes
+set tabstop=2
+set shiftwidth=2
+set expandtab
+set autoindent
+set smarttab
+set smartindent
+set nowrap
+set nofoldenable
+set ignorecase
+set smartcase
+set incsearch
+set clipboard=unnamed
+set mouse=a
+set splitright
+set splitbelow
+set virtualedit=onemore
+set iskeyword+=-
+set backspace=indent,eol,start
+
+let mapleader = " "
+
+nnoremap <C-d> <C-d>zz
+nnoremap <C-u> <C-u>zz
+
+inoremap jk <ESC>
+nnoremap <leader>nh :nohl<CR>
+
+nnoremap <leader>+ <C-a>
+nnoremap <leader>- <C-x>
+
+set ideajoin
+set ideastatusicon=gray
+set idearefactormode=keep
+
+map <Leader>ff <action>(FindInPath)
+map <Leader>fr <action>(ReplaceInPath)
+
